@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <title>To-Do List</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 20px; }
+        #controls-top, #controls-bottom { margin-bottom: 1em; }
+        input[type="text"] { padding: 0.4em; width: 200px; }
+        button { padding: 0.4em 0.8em; margin-left: 0.5em; }
+        ul { list-style: disc inside; }
+    </style>
+</head>
+<body>
+    <h1>To-Do List</h1>
+
+    <div id="controls-top">
+        <input id="new-item" type="text" placeholder="New to-do item" />
+        <button id="add-btn">Add</button>
+        <button id="clear-btn">Clear</button>
+        <button id="sort-btn">Sort</button>
+    </div>
+
+    <ul id="todo-list"></ul>
+
+    
+
+    <div id="controls-bottom">
+        <input id="delete-item" type="text" placeholder="Exact item to delete" />
+        <button id="delete-btn">Delete</button>
+    </div>
+
+    <script>
+        const todoList = [];
+        const listElement = document.getElementById('todo-list');
+        const newItemInput = document.getElementById('new-item');
+        const deleteItemInput = document.getElementById('delete-item');
+
+        function render() {
+            listElement.innerHTML = '';
+            todoList.forEach(item => {
+                const li = document.createElement('li');
+                li.textContent = item;
+                listElement.appendChild(li);
+            });
+        }
+
+        document.getElementById('add-btn').addEventListener('click', () => {
+            const value = newItemInput.value.trim();
+            if (value) {
+                todoList.push(value);
+                newItemInput.value = '';
+                render();
+            }
+        });
+
+        document.getElementById('clear-btn').addEventListener('click', () => {
+            todoList.length = 0;
+            render();
+        });
+
+        document.getElementById('sort-btn').addEventListener('click', () => {
+            todoList.sort((a, b) => a.localeCompare(b));
+            render();
+        });
+
+        document.getElementById('delete-btn').addEventListener('click', () => {
+            const toDelete = deleteItemInput.value.trim();
+            if (toDelete) {
+                const index = todoList.indexOf(toDelete);
+                if (index !== -1) {
+                    todoList.splice(index, 1);
+                    render();
+                } else {
+                    alert('Item not found: ' + toDelete);
+                }
+                deleteItemInput.value = '';
+            }
+        });
+    </script>
+</body>
+</html>
